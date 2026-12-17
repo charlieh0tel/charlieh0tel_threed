@@ -6,7 +6,7 @@
 """Two-BNC bulkhead anti-rotation plate (DXF, mm) for SendCutSend.
 
 Examples:
-  ./bnc_plate.py --thread 1/2-28                 # bnc_plate_1-2-28_D_p17.dxf
+  ./bnc_plate.py --thread 1/2-28                 # bnc_plate_1-2-28_D_p17_34.00x17.00mm.dxf
   ./bnc_plate.py --thread 3/8-32 --style dd --pitch 20
   ./bnc_plate.py --thread 1/2-28 --hole 13.0 --flat 12.0 -o test.dxf
   ./bnc_plate.py --drawing                       # also writes dimensioned .pdf
@@ -56,10 +56,13 @@ class Preset:
 #   Radiall 5515-1501-000  12.83-12.93 / 11.96-12.07
 #     https://www.mouser.com/datasheet/2/516/5515_1501_000-2498888.pdf
 #
+# 1/2-28 preset is opened up from the datasheet cutouts to clear a 12.70 thread
+# and 11.90 flat at SendCutSend's +/-0.127 mm cut tolerance.
+#
 # Double-D across-flats values are unverified for both threads.
 PRESETS: Final[dict[Thread, Preset]] = {
     "3/8-32": Preset(hole=9.7, flat=8.9, flats=8.9),
-    "1/2-28": Preset(hole=12.85, flat=12.0, flats=12.0),
+    "1/2-28": Preset(hole=13.0, flat=12.15, flats=12.15),
 }
 
 
@@ -268,7 +271,8 @@ def write_drawing(pl: Plate, path: str, dxf_name: str) -> None:
 def build(c: Config) -> str:
     pl = make_plate(c)
     stem = c.output.removesuffix(".dxf") if c.output else \
-        f"bnc_plate_{c.thread.replace('/', '-')}_{c.style.upper()}_p{c.pitch:g}"
+        f"bnc_plate_{c.thread.replace('/', '-')}_{c.style.upper()}_p{c.pitch:g}" \
+        f"_{pl.w:.2f}x{pl.h:.2f}mm"
     out = stem + ".dxf"
     write_dxf(pl, out)
     print(f"{out}: {pl.w:.2f} x {pl.h:.2f} mm, hole {pl.hole} mm, pitch {c.pitch} mm, "
