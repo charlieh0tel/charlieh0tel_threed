@@ -104,10 +104,9 @@ class Sheet:
     def ext(self, a, b):
         self.ax.plot(*zip(a, b), "k", lw=.4)
 
-    def hdim(self, x1, x2, z, y, s, basic=False, tx=None):
+    def hdim(self, x1, x2, z, y, s, tx=None):
         """Horizontal dimension at page height y, from features at z."""
-        if not basic:
-            self.known(x1, self.xs), self.known(x2, self.xs)
+        self.known(x1, self.xs), self.known(x2, self.xs)
         sg = 1 if y > self.p(0, z)[1] else -1
         for x in (x1, x2):
             px, pz = self.p(x, z)
@@ -117,9 +116,6 @@ class Sheet:
         if tx:      # text outside, on an extended dimension line
             self.ext((self.p(x2, 0)[0], y), (tx, y))
             self.text(tx, y, s, ha="left")
-        elif basic:
-            self.ax.text(mid, y + .3, s, ha="center", va="center", bbox=dict(
-                fc="white", ec="black", lw=.8, pad=2))
         else:
             self.text(mid, y, s)
 
@@ -152,13 +148,11 @@ class Sheet:
                                     ec="black", lw=.8, zorder=3))
         self.ax.text(cx, cy, letter, ha="center", va="center", zorder=4)
 
-    def fcf(self, x, z, tx, ty, sym, tol, *datums, ha="left",
-            lead=True):
+    def fcf(self, x, z, tx, ty, sym, tol, *datums, ha="left"):
         """Feature control frame at page (tx, ty), leader to (x, z)."""
         cells = [(sym, .26), (tol, 1.12)] + [(d, .2) for d in datums]
         w = sum(c[1] for c in cells)
-        if lead:
-            self.arrow(self.p(x, z), (tx, ty), "-|>")
+        self.arrow(self.p(x, z), (tx, ty), "-|>")
         cx = tx if ha == "left" else tx - w
         for s, cw in cells:
             self.ax.add_patch(Rectangle((cx, ty - .11), cw, .22, fc="white",
@@ -172,14 +166,6 @@ class Sheet:
                 self.ax.plot([m, m], [ty - .06, ty + .07], "k", lw=.9,
                              zorder=4)
                 self.ax.plot([m - .08, m + .08], [ty - .06] * 2, "k", lw=.9,
-                             zorder=4)
-            elif s == "pos":
-                m = cx + cw / 2
-                self.ax.add_patch(Circle((m, ty), .045, fill=False, lw=.9,
-                                         zorder=4))
-                self.ax.plot([m - .08, m + .08], [ty, ty], "k", lw=.7,
-                             zorder=4)
-                self.ax.plot([m, m], [ty - .08, ty + .08], "k", lw=.7,
                              zorder=4)
             else:
                 self.ax.text(cx + cw / 2, ty, s, ha="center", va="center",
@@ -210,40 +196,39 @@ def female_block(s):
     r, q, c = F_OD / 2, F_POCKET_DIA / 2, sum(F_CHAMFER) / 2
     d = F_TAP_DRILL_MM / IN / 2
     s.ax.plot(*zip(s.p(-q, 0), s.p(q, 0)), "k", lw=.8)
-    for z in (F_POCKET_DEEP, F_LEN):
-        s.ax.plot(*zip(s.p(F_TAP_OFFSET - d, z), s.p(F_TAP_OFFSET + d, z)),
-                  "k", lw=.8)
+    k = sum(F_CSK_DIA) / 4
+    for a, z in ((d, F_POCKET_DEEP), (d, F_LEN - k + d), (k, F_LEN)):
+        s.ax.plot(*zip(s.p(-a, z), s.p(a, z)), "k", lw=.8)
     s.hdim(-q, q, 0, 2.55, dim(F_POCKET_DIA, T_F_POCKET, True))
     s.hdim(-r, r, c, 2.05, dim(F_OD, T_F_OD, True))
     s.vdim(0, F_POCKET_DEEP, (-q, -q), 1.75, dim(F_POCKET_DEEP, T_LEN))
     s.vdim(0, F_LEN, (r - c, r), 5.75, dim(F_LEN, T_LEN))
-    s.known(F_TAP_OFFSET - d, s.xs), s.known(F_TAP_OFFSET + d, s.xs)
-    s.hdim(0, F_TAP_OFFSET, F_LEN, 6.35,
-           f"{F_TAP_OFFSET:.3f}\n[{F_TAP_OFFSET * IN:.3f}]", basic=True)
-    s.leader(F_TAP_OFFSET + d, F_LEN, 4.95, 7.35,
-             "M1.6x0.35-6H THRU\ntap drill \u23001.25 mm, deburr both ends")
-    s.fcf(F_TAP_OFFSET + d, F_LEN, 5.0, 7.0, "pos",
-          f"\u2300{TAP_POSITION:.3f} [{TAP_POSITION * IN:.2f}]", "A", "B",
-          lead=False)
+    s.known(d, s.xs), s.known(k, s.xs)
+    s.leader(k, F_LEN, 4.7, 6.9,
+             f"M{F_TAP_MAJOR_MM:g}x{F_TAP_PITCH_MM:g}-6H THRU, on axis B\n"
+             f"tap drill \u2300{F_TAP_DRILL_MM:g} mm\n"
+             f"C'sink \u2300{F_CSK_DIA[0]:.3f}-{F_CSK_DIA[1]:.3f} "
+             f"[{F_CSK_DIA[0] * IN:.2f}-{F_CSK_DIA[1] * IN:.2f}] x 90\u00b0\n"
+             "Deburr pocket end")
     s.fcf(-.11, F_LEN, 2.2, 6.75, "par", PAR, "A", ha="right")
     s.leader(-r + c / 2, c / 2, 1.75, 2.75, span(F_CHAMFER), ha="right")
     s.datum(s.q(5.45, 0)[0], 0, "A", "z-")
     s.datum(r, .24, "B", "x+")
     s.fcf((r - c + q) / 2, 0, 5.2, 2.55, "perp", SQ, "B")
     # top view
-    cx, cy, k = 8.8, 6.2, 5
-    s.ax.add_patch(Circle((cx, cy), r * k, fill=False, lw=1.1))
-    s.ax.add_patch(Circle((cx, cy), q * k, fill=False, lw=.6, ls="--"))
-    s.ax.add_patch(Circle((cx + F_TAP_OFFSET * k, cy), d * k, fill=False,
-                          lw=1.1))
+    cx, cy, m = 8.8, 6.2, 5
+    s.ax.add_patch(Circle((cx, cy), r * m, fill=False, lw=1.1))
+    s.ax.add_patch(Circle((cx, cy), q * m, fill=False, lw=.6, ls="--"))
+    for a in (k, d):
+        s.ax.add_patch(Circle((cx, cy), a * m, fill=False, lw=1.1))
     for u, v in ((1, 0), (0, 1)):
         s.ax.plot([cx - u, cx + u], [cy - v, cy + v], "k", lw=.4,
                   ls=(0, (12, 3, 2, 3)))
-    s.ax.text(cx, cy - 1.15, f"TOP VIEW {k}:1", ha="center")
+    s.ax.text(cx, cy - 1.15, f"TOP VIEW {m}:1", ha="center")
     s.notes("Pocket: flat bottom, corner radius 0.015 [0.38] max.",
             "Seating face A: outer edge chamfer as dimensioned;",
             f"inner edge break {EDGE_BREAK_MAX:.3f} max.",
-            "Extraction thread must not raise metal on the top face.")
+            "No raised metal around the countersink on the top face.")
 
 
 def male_bushing(s):

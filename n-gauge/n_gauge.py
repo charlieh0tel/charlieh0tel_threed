@@ -15,16 +15,21 @@ import drawings
 from dims import *
 
 
-def cyl(d, h, z=0.0, x=0.0):
-    return (cq.Workplane("XY").center(x * IN, 0).circle(d * IN / 2)
+def cyl(d, h, z=0.0):
+    return (cq.Workplane("XY").circle(d * IN / 2)
             .extrude(h * IN).translate((0, 0, z * IN)))
 
 
 def female_block():
+    r = sum(F_CSK_DIA) / 4
+    d = r - F_TAP_DRILL_MM / IN / 2
     return (cyl(F_OD, F_LEN)
             .faces("<Z").edges().chamfer(sum(F_CHAMFER) / 2 * IN)
             .cut(cyl(F_POCKET_DIA, F_POCKET_DEEP))
-            .cut(cyl(F_TAP_DRILL_MM / IN, F_LEN, x=F_TAP_OFFSET)))
+            .cut(cyl(F_TAP_DRILL_MM / IN, F_LEN))
+            .cut(cq.Workplane(cq.Solid.makeCone(
+                (r - d) * IN, r * IN, d * IN,
+                pnt=cq.Vector(0, 0, (F_LEN - d) * IN)))))
 
 
 def male_bushing():
@@ -54,7 +59,8 @@ def hi(d, t):
 def check():
     """Print worst-case clearances; return the number of failures."""
     web = hi(B_LEN - B_CBORE_DEEP, (sum(T_LEN), 0))
-    tap_clear = 2 * F_TAP_OFFSET - F_TAP_MAJOR_MM / IN
+    top = F_LEN - F_POCKET_DEEP - sum(T_LEN)
+    csk = (F_CSK_DIA[1] - F_TAP_DRILL_MM / IN) / 2
     # (description, clearance, required)
     rows = [
         ("F: block OD in bore", JACK_BORE[0] - hi(F_OD, T_F_OD), 0.001),
@@ -69,9 +75,10 @@ def check():
          0.005),
         ("F: seating chamfer over corner radius",
          F_CHAMFER[0] - JACK_CORNER_R_MAX, 0),
-        ("F: extraction thread inside pocket wall",
-         lo(F_POCKET_DIA, T_F_POCKET) / 2 - F_TAP_OFFSET
-         - F_TAP_MAJOR_MM / IN / 2 - TAP_POSITION / 2, 0),
+        ("F: countersink over thread major dia",
+         F_CSK_DIA[0] - F_TAP_MAJOR_MM / IN, 0),
+        ("F: two threads below countersink",
+         top - csk - 2 * F_TAP_PITCH_MM / IN, 0),
         ("M: pocket chamfer over pin fillet",
          P_CHAMFER[0] - PIN_FILLET_R_MAX, 0),
         ("M: plunger landing width",
@@ -104,9 +111,8 @@ def check():
         ("Rod in female bore", JACK_BORE[0] - DM_ROD_DIA[1], 0.010),
         ("Rod spans contact bore",
          DM_ROD_DIA[0] - JACK_CONTACT_BORE_MAX, 0.010),
-        # Flat rod tip may overlap the deburred hole edge
-        ("Rod overlap of extraction hole within 0.010",
-         0.010 - (DM_ROD_DIA[1] - tap_clear) / 2, 0),
+        ("Rod land around countersink, centered",
+         (DM_ROD_DIA[0] - F_CSK_DIA[1]) / 2, 0.010),
         ("Base spans female rim", DM_BASE_WIDTH_MIN - JACK_THREAD_OD_MAX, 0),
     ]
     bad = 0

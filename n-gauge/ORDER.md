@@ -17,8 +17,8 @@ Text for the order:
 >
 > 1. All three parts: end faces parallel to datum A within 0.0005 in
 >    (0.013 mm).  How will this be inspected?
-> 2. Block: M1.6x0.35-6H through hole in the 0.060 in (1.5 mm) top, 0.105 in
->    off center, with no raised metal on the top face.
+> 2. Block: M2x0.4-6H through hole on axis in the 0.060 in (1.5 mm) top, with a
+>    90 deg countersink, and no raised metal on the top face.
 >
 > Overall lengths may vary within +/-0.005 in (0.127 mm); parallelism may not.
 > No tumbling, blasting, plating, or polishing.  Chamfer or break the seating

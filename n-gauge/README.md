@@ -13,7 +13,10 @@ micrometer.
 
 1. L: block length, by micrometer.
 2. Dp: rim to contact tip, block out.
-3. Dc: rim to top of seated block.
+3. Dc: rim to top of seated block, rod centered over the hole.
+
+Lift the block out with an M2 screw in the center hole; remove the screw before
+measuring.
 
 **Protrusion = Dc + L - Dp**
 
@@ -41,7 +44,7 @@ lands on the ring and the reading is invalid; don't gauge that connector.
 Read each length at four points around the part and enter all four; the
 calculator averages them.
 
-- Block: a 0.250 anvil fits inside the 0.280 pocket.  Hold the solid top flat
+- Block: a 0.250 anvil fits inside the 0.280 pocket.  Hold the top flat
   on one anvil and catch the seating rim off center with the other.
 - Bushing: the end faces overlap only between 0.312 and 0.500 diameter.
 
@@ -76,7 +79,8 @@ it on a flat before measuring a male.
 ## Depth micrometer
 
 0-1 in range, 0.0001 in resolution, +/-0.0002 in or better.  Flat rod tip,
-0.090-0.160 diameter.  Base at least 0.63 wide.
+0.125-0.160 diameter, to bridge the block's center hole.  Base at least 0.63
+wide.
 
 ## Drawing requirements
 
@@ -88,7 +92,8 @@ it on a flat before measuring a male.
 - Plunger: stem 0.118 +0/-0.001, pocket 0.070 +0.002/-0 with 0.004-0.007 x
   45 deg chamfer at the mouth, tip outer edge 0.002 max break.
 - Lengths +/-0.005: they are measured, not relied on.
-- Block extraction hole: M1.6x0.35 through, deburred both sides.
+- Block extraction hole: M2x0.4 through on axis, 0.085-0.095 x 90 deg
+  countersink on top, deburred on the pocket side.
 
 ## To do
 

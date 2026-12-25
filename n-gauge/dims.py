@@ -30,7 +30,7 @@ CONTACT_DIA = 0.120          # drawing only
 RECESSION = (0.190, 0.240)   # range the male gauge must read, incl. bad parts
 
 # --- Depth micrometer requirement (not yet purchased) ---
-DM_ROD_DIA = (0.090, 0.160)  # flat tip; includes 4 mm
+DM_ROD_DIA = (0.125, 0.160)  # flat tip; includes 4 mm
 DM_BASE_WIDTH_MIN = 0.630
 
 # --- Error contributions, +/- in ---
@@ -40,10 +40,9 @@ E_SEAT = 0.0002      # per seated joint, assumed
 E_WEDGE_AVG = 0.0001 # left after averaging lengths around the part, assumed
 TARGET = 0.001
 
-# --- Female block: solid top, blind pocket ---
+# --- Female block: blind pocket, center extraction hole ---
 F_OD, F_LEN, F_POCKET_DIA, F_POCKET_DEEP = 0.314, 0.300, 0.280, 0.240
-F_TAP_DRILL_MM, F_TAP_MAJOR_MM = 1.25, 1.6   # M1.6x0.35 extraction hole
-F_TAP_OFFSET = 0.105
+F_TAP_DRILL_MM, F_TAP_MAJOR_MM, F_TAP_PITCH_MM = 1.6, 2.0, 0.4   # M2x0.4
 
 # --- Male bushing: sits on the end of the outer-conductor sleeve ---
 B_LEN, B_OD = 0.500, 0.500
@@ -61,7 +60,7 @@ T_LEN = (0.005, 0.005)
 T_GEN = (0.005, 0.005)       # diameters with no tolerance in the README
 T_F_OD = (0.000, 0.002)
 T_F_POCKET = (0.002, 0.002)
-TAP_POSITION = 0.004         # diametral
+F_CSK_DIA = (0.085, 0.095)   # 90 deg, on the top face (min, max)
 T_B_HOLE = (0.002, 0.000)
 T_P_STEM = (0.000, 0.001)
 T_P_POCKET = (0.002, 0.000)
