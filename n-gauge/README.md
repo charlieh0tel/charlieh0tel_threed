@@ -85,7 +85,8 @@ wide.
 ## Drawing requirements
 
 - 303 stainless, as turned, no plating or blasting.
-- End faces parallel within 0.0005 in, square to the axis within 0.001 in.
+- End faces parallel within 0.0005 in, square to the axis within 0.001 in,
+  Ra 32 uin max.
 - Block: OD 0.314 +0/-0.002, pocket 0.280 +/-0.002.  Outer seating edge
   chamfer 0.005-0.008 x 45 deg; inner edge 0.002 max break.
 - Bushing: hole 0.122 +0.002/-0.  Bottom face flat to the hole edge.

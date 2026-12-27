@@ -176,6 +176,8 @@ class Sheet:
         lines = [
             "Lengths are measured after manufacture.  Parallelism,",
             "squareness, and seating-edge condition govern.",
+            "Face A and the face parallel to it: Ra "
+            f"{END_FACE_RA_UIN} \u00b5in [{END_FACE_RA_UIN * .0254:.1f} \u00b5m] max.",
             "No plating, blasting, tumbling, or polishing.",
             f"Unmarked edges: break {EDGE_BREAK_MAX:.3f} "
             f"[{EDGE_BREAK_MAX * IN:.2f}] max, no burrs.",

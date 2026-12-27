@@ -67,5 +67,6 @@ T_P_POCKET = (0.002, 0.000)
 F_CHAMFER = (0.005, 0.008)   # outer seating edge x 45 deg (min, max)
 P_CHAMFER = (0.004, 0.007)   # pocket mouth x 45 deg (min, max)
 PARALLEL, SQUARE = 0.0005, 0.001
+END_FACE_RA_UIN = 32
 EDGE_BREAK_MAX = 0.002       # other seating edges
 MARGIN = 0.010               # axial clearance required at worst case

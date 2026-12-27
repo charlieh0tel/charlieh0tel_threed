@@ -1,26 +1,60 @@
 # PCBWay order notes
 
-CNC turning, 303 stainless, as machined, no surface finish.  One each:
+CNC turning, 303 stainless.  Upload the STEP and attach the PDF for each part.
 
-| Part | Files |
+| Part | Files | Threads | Tightest tolerance |
+|---|---|---|---|
+| Block | `female_block.step`, `.pdf` | Yes | +/-0.025 mm |
+| Bushing | `male_bushing.step`, `.pdf` | No | +/-0.025 mm |
+| Plunger | `male_plunger.step`, `.pdf` | No | +/-0.0125 mm |
+
+All parts:
+
+| Field | Setting |
 |---|---|
-| Block | `female_block.step`, `female_block.pdf` |
-| Bushing | `male_bushing.step`, `male_bushing.pdf` |
-| Plunger | `male_plunger.step`, `male_plunger.pdf` |
+| Quantity, units | 1, mm |
+| Material | Stainless steel 303 |
+| Surface finish | Standard (As-Milled) |
+| Tolerance | Tighter tolerances required, Custom |
+| Inserts | No |
+| Fillets | Yes |
+| Surface roughness | 32 uin / 0.8 um |
+| Part marking | None |
+| Assembly | No |
+| Appearance | Standard |
+| Inspection | CMM with formal report |
+| Product description | 901790 (Micrometer Bracket) |
 
-Text for the order:
+The form overrides the drawing unless the comments say otherwise, and unmarked
+edges default to C0.2.  Comments are limited to 600 characters.
 
-> The PDF drawings govern tolerances, edge condition, and threads.  The STEP
-> files are nominal and show the tapped hole at tap drill size.
->
-> Please confirm before starting:
->
-> 1. All three parts: end faces parallel to datum A within 0.0005 in
->    (0.013 mm).  How will this be inspected?
-> 2. Block: M2x0.4-6H through hole on axis in the 0.060 in (1.5 mm) top, with a
->    90 deg countersink, and no raised metal on the top face.
->
-> Overall lengths may vary within +/-0.005 in (0.127 mm); parallelism may not.
-> No tumbling, blasting, plating, or polishing.  Chamfer or break the seating
-> edges only as drawn.  Please ask before substituting material or changing
-> any tolerance.
+Block comment:
+
+```
+PDF drawing overrides STEP and form for tolerances, finish, edges.
+End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
+M2x0.4-6H through on axis; no raised metal on top face.
+OD 7.976 +0/-0.051 mm; do not center on nominal.
+No tumbling, blasting, polishing. Quote CMM separately. Ask before any change.
+```
+
+Bushing comment:
+
+```
+PDF drawing overrides STEP and form for tolerances, finish, edges.
+End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
+Hole 3.099 +0.051/-0 mm; do not center on nominal.
+No tumbling, blasting, polishing. Quote CMM separately. Ask before any change.
+```
+
+Plunger comment:
+
+```
+PDF drawing overrides STEP and form for tolerances, finish, edges.
+End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
+Stem 2.997 +0/-0.025 mm; do not center on nominal.
+No tumbling, blasting, polishing. Quote CMM separately. Ask before any change.
+```
