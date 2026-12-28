@@ -31,7 +31,8 @@ def budget(kind, averaged=True):
     n = {"female": (2, 1, 1, 1), "male": (1, 2, 2, 2)}[kind]
     names = ("depth mic reading", "micrometer reading", "parallelism",
              "seating")
-    return list(zip(names, n, (E_DEPTH, E_MIC, wedge, E_SEAT)))
+    return [*zip(names, n, (E_DEPTH, E_MIC, wedge, E_SEAT)),
+            ("rod on tilted face", 1, E_TILT[kind])]
 
 
 def totals(rows):

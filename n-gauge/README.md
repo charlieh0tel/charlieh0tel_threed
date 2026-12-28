@@ -67,10 +67,11 @@ MIL-STD-348B w/Change 4, inches:
 | Micrometer reading | 0.0001 | 1 | 2 |
 | Parallelism, lengths averaged | 0.0001 | 1 | 2 |
 | Seating | 0.0002 | 1 | 2 |
-| **Worst case** | | **0.0008** | **0.0010** |
+| Rod on tilted face | 0.0003 / 0.0004 | 1 | 1 |
+| **Worst case** | | **0.0011** | **0.0014** |
 
-With a single length reading, parallelism counts at its full 0.0005 and the
-worst case is 0.0012 female, 0.0018 male.  The seating and averaged-parallelism
+With a single length reading, parallelism counts at its full 0.0012 and the
+worst case is 0.0022 female, 0.0036 male.  The seating and averaged-parallelism
 figures are assumptions.  Contact movement under the rod is not included.
 
 Depth mic zero error cancels in the female measurement but not the male; zero
@@ -85,7 +86,7 @@ wide.
 ## Drawing requirements
 
 - 303 stainless, as turned, no plating or blasting.
-- End faces parallel within 0.0005 in, square to the axis within 0.001 in,
+- End faces parallel and square to the axis within 0.0012 in (0.03 mm),
   Ra 32 uin max.
 - Block: OD 0.314 +0/-0.002, pocket 0.280 +/-0.002.  Outer seating edge
   chamfer 0.005-0.008 x 45 deg; inner edge 0.002 max break.

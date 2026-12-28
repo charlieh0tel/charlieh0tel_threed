@@ -38,6 +38,8 @@ E_MIC = 0.0001       # Mitutoyo 293-349-30, retailer listings
 E_DEPTH = 0.0002     # depth micrometer requirement
 E_SEAT = 0.0002      # per seated joint, assumed
 E_WEDGE_AVG = 0.0001 # left after averaging lengths around the part, assumed
+# depth mic rod (0.157 dia) on the high side of a face at the PARALLEL limit
+E_TILT = {"female": 0.0003, "male": 0.0004}
 TARGET = 0.001
 
 # --- Female block: blind pocket, center extraction hole ---
@@ -66,7 +68,7 @@ T_P_STEM = (0.000, 0.001)
 T_P_POCKET = (0.002, 0.000)
 F_CHAMFER = (0.005, 0.008)   # outer seating edge x 45 deg (min, max)
 P_CHAMFER = (0.004, 0.007)   # pocket mouth x 45 deg (min, max)
-PARALLEL, SQUARE = 0.0005, 0.001
+PARALLEL, SQUARE = 0.0012, 0.0012   # 0.03 mm, PCBWay limit
 END_FACE_RA_UIN = 32
 EDGE_BREAK_MAX = 0.002       # other seating edges
 MARGIN = 0.010               # axial clearance required at worst case

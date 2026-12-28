@@ -191,7 +191,7 @@ class Sheet:
 
 
 PAR = f"{PARALLEL:.4f} [{PARALLEL * IN:.3f}]"
-SQ = f"{SQUARE:.3f} [{SQUARE * IN:.3f}]"
+SQ = f"{SQUARE:.4f} [{SQUARE * IN:.3f}]"
 
 
 def female_block(s):

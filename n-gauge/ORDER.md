@@ -32,7 +32,7 @@ Block comment:
 
 ```
 PDF drawing overrides STEP and form for tolerances, finish, edges.
-End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+End faces: Ra 0.8 um max, parallel to datum A within 0.03 mm. Other surfaces 3.2 um OK.
 Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
 M2x0.4-6H through on axis; no raised metal on top face.
 OD 7.976 +0/-0.051 mm; do not center on nominal.
@@ -43,7 +43,7 @@ Bushing comment:
 
 ```
 PDF drawing overrides STEP and form for tolerances, finish, edges.
-End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+End faces: Ra 0.8 um max, parallel to datum A within 0.03 mm. Other surfaces 3.2 um OK.
 Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
 Hole 3.099 +0.051/-0 mm; do not center on nominal.
 No tumbling, blasting, polishing. Quote CMM separately. Ask before any change.
@@ -53,7 +53,7 @@ Plunger comment:
 
 ```
 PDF drawing overrides STEP and form for tolerances, finish, edges.
-End faces: Ra 0.8 um max, parallel to datum A within 0.013 mm. Other surfaces 3.2 um OK.
+End faces: Ra 0.8 um max, parallel to datum A within 0.03 mm. Other surfaces 3.2 um OK.
 Edges per drawing: 0.05 mm max break unless noted, NOT default C0.2.
 Stem 2.997 +0/-0.025 mm; do not center on nominal.
 No tumbling, blasting, polishing. Quote CMM separately. Ask before any change.
