@@ -77,7 +77,7 @@ class Sheet:
         # title block
         ax.add_patch(Rectangle((6.9, .3), 3.8, 1.25, fill=False, lw=1))
         ax.text(7.0, 1.28, TITLE[name], size=11, weight="bold")
-        ax.text(7.0, 1.02, f"{name}.step   Section scale {scale}:1   Qty 1")
+        ax.text(7.0, 1.02, f"{name}.step   Section scale {scale}:1   Qty per order")
         ax.text(7.0, .80, "Material: 303 stainless steel, as turned")
         ax.text(7.0, .58, "Inches [mm].  Do not scale.  Sheet 1 of 1")
         ax.text(7.0, .38, "GD&T per ASME Y14.5")
@@ -172,7 +172,7 @@ class Sheet:
                              zorder=4)
             cx += cw
 
-    def notes(self, *extra):
+    def notes(self, *extra, cmm):
         lines = [
             "Lengths are measured after manufacture.  Parallelism,",
             "squareness, and seating-edge condition govern.",
@@ -181,7 +181,11 @@ class Sheet:
             "No plating, blasting, tumbling, or polishing.",
             f"Unmarked edges: break {EDGE_BREAK_MAX:.3f} "
             f"[{EDGE_BREAK_MAX * IN:.2f}] max, no burrs.",
-            *extra]
+            *extra,
+            "",
+            "CMM REPORT: give measured values for",
+            *(f"  {i}. {c}" for i, c in enumerate(
+                ("Overall length", "Parallelism to datum A", *cmm), 1))]
         self.ax.text(6.9, 4.55, "NOTES", weight="bold")
         self.ax.text(6.9, 4.42, "\n".join(lines), va="top", linespacing=1.5)
 
@@ -230,7 +234,8 @@ def female_block(s):
     s.notes("Pocket: flat bottom, corner radius 0.015 [0.38] max.",
             "Seating face A: outer edge chamfer as dimensioned;",
             f"inner edge break {EDGE_BREAK_MAX:.3f} max.",
-            "No raised metal around the countersink on the top face.")
+            "No raised metal around the countersink on the top face.",
+            cmm=[f"Outside diameter \u2300{F_OD:.3f} [{F_OD * IN:.3f}]"])
 
 
 def male_bushing(s):
@@ -251,7 +256,8 @@ def male_bushing(s):
     s.datum(*s.q(3.6, 2.15), "B", "z-")
     s.notes(f"Hole edge at face A: break {EDGE_BREAK_MAX:.3f} max;",
             "face A flat to the hole edge.",
-            "Counterbore corner radius 0.010 [0.25] max.")
+            "Counterbore corner radius 0.010 [0.25] max.",
+            cmm=[f"Hole diameter \u2300{B_HOLE:.3f} [{B_HOLE * IN:.3f}]"])
 
 
 def male_plunger(s):
@@ -272,7 +278,11 @@ def male_plunger(s):
     s.fcf(-(r + q + c) / 2, 0, 2.6, 1.8, "perp", SQ, "B", ha="right")
     s.notes(f"Tip outer edge: break {EDGE_BREAK_MAX:.3f} max.",
             "Pocket: drill point permitted beyond the dimensioned depth.",
-            "Under-head corner radius 0.010 [0.25] max.")
+            "Under-head corner radius 0.010 [0.25] max.",
+            cmm=[f"Stem diameter \u2300{P_STEM_DIA:.3f} "
+                 f"[{P_STEM_DIA * IN:.3f}]",
+                 f"Pocket diameter \u2300{P_POCKET_DIA:.3f} "
+                 f"[{P_POCKET_DIA * IN:.3f}]"])
 
 
 LAYOUT = {"female_block": (female_block, 8, 3.8, 3.4),
