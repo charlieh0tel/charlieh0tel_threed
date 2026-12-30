@@ -1,5 +1,6 @@
 // Symmetricom 58517A-05Q Mounting Plate
-// 68 mm overall width + Stepped-down Top & Bottom end flanges
+// 68 mm overall width + Stepped-down Top & Bottom end flanges with wrapped step fillet
+// Center pedestal matched to 144 mm chassis body length
 // Interior 58x136mm pattern: Counterbored (bottom) for M3 pan-head screws (ISO 7045)
 // End flange holes: Countersunk (top) for #6 / #8 bugle-head drywall screws
 // Units: mm
@@ -13,15 +14,16 @@ chassis_cb_h = 3.0;     // Bottom counterbore depth (leaves 3.0 mm solid web at 
 
 // --- Plate & Stepped Flange Dimensions ---
 plate_w = 68.0;         // Overall width (58 mm pattern + 5 mm margin per side)
-center_l = 148.0;       // Center pedestal length (supports chassis body; leaves 15 mm flange per end)
-plate_total_l = 178.0;  // Overall length including top & bottom flanges
+center_l = 144.0;       // Center pedestal length (matched to chassis body; 4 mm margin past holes)
+plate_total_l = 178.0;  // Overall length including top & bottom flanges (17 mm flange per end)
 center_t = 6.0;         // Center pedestal thickness
-flange_t = 3.2;         // Stepped-down end flange thickness (still deeper than 2.6 mm countersink)
-corner_r = 3.0;         // Corner fillet radius
+flange_t = 3.2;         // Stepped-down end flange thickness
+step_fillet_r = 1.5;    // Concave fillet radius wrapped around the pedestal step
+corner_r = 3.0;         // Outer corner fillet radius
 
 // --- Top & Bottom Flange Mounting Holes (#6 / #8 Drywall Screws) ---
 flange_hole_x = 46.0;   // Flange hole spacing across width (2 holes per end)
-flange_hole_y = 163.0;  // Flange hole spacing along length (centered in the 15 mm end flanges)
+flange_hole_y = 162.5;  // Flange hole spacing along length (centered past step fillet)
 flange_hole_d = 4.5;    // Shank clearance for #6 (3.5 mm) and #8 (4.2 mm) drywall screws
 flange_csk_d = 9.0;     // Top countersink outer diameter (clears ~8.2–8.5 mm bugle heads)
 flange_csk_h = 2.6;     // Top countersink depth
@@ -33,6 +35,25 @@ module rounded_rect(w, l, r) {
         for (x = [-w/2 + r, w/2 - r])
             for (y = [-l/2 + r, l/2 - r])
                 translate([x, y]) circle(r = r);
+    }
+}
+
+module pedestal_with_fillet(w, l, r, h_ped, r_fil) {
+    union() {
+        // Main pedestal body
+        linear_extrude(height = h_ped)
+            rounded_rect(w, l, r);
+
+        // Concave fillet swept continuously around the pedestal perimeter (including corners)
+        minkowski() {
+            linear_extrude(height = 0.01)
+                rounded_rect(w, l, r);
+            rotate_extrude()
+                difference() {
+                    square([r_fil, r_fil]);
+                    translate([r_fil, r_fil]) circle(r = r_fil);
+                }
+        }
     }
 }
 
@@ -56,9 +77,19 @@ difference() {
         linear_extrude(height = flange_t)
             rounded_rect(plate_w, plate_total_l, corner_r);
 
-        // Raised center pedestal (6.0 mm total height, 148.0 mm long)
-        linear_extrude(height = center_t)
-            rounded_rect(plate_w, center_l, corner_r);
+        // Raised center pedestal + wrapped fillet, trimmed cleanly to the 68 mm side walls
+        intersection() {
+            linear_extrude(height = center_t)
+                rounded_rect(plate_w, plate_total_l, corner_r);
+
+            union() {
+                linear_extrude(height = center_t)
+                    rounded_rect(plate_w, center_l, corner_r);
+
+                translate([0, 0, flange_t])
+                    pedestal_with_fillet(plate_w, center_l, corner_r, center_t - flange_t, step_fillet_r);
+            }
+        }
     }
 
     // 4x Chassis holes (58 x 136 mm, counterbored from bottom for M3 pan heads)
